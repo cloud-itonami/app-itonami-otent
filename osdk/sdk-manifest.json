@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-otent-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOtent",
+  "ontologySha256": "78de85c8ac48218b7f1added7fa3b99fad192e968955d8a4862416e10658a010",
+  "ontologyMetadataSha256": "79289fbc60863bfd7cccf7db7725d5732ad68f34d50f643dc40b894a572fcfbd",
+  "sdkTreeSha256": "b08ed149eda443e62e6ac4a783b74b05f7ccf0a244d587bcdadd29c21c1f168a",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ae6757bbef6b26f60681748d2595af08e7712d666be26c7b8f29bff7d335fb6e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "463ac21734d5031dae94a69e2fdab07858a28c50217f13f75352f3ae801a25cb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "929e1f321a934ab3bf021966b114c8c671409f3eb0323c5443327556168b11fd"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceWeatherSlice.ts",
+      "sha256": "236e5bb4e8ce9d2fdd8be9d7cdd835e1f25f7d420e0dec7ed1e85c21ae8dd20d"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmWildfireObservation.ts",
+      "sha256": "32647d8cec5d1c8b26b7073bb30dac79ca8d9f6a32ecdb130eaac2f51000e3c8"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSeismicEvent.ts",
+      "sha256": "6d96741837952b772db0af657cb881312b48c828558a94577c20e6f3ddebd52d"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestSatelliteTrack.ts",
+      "sha256": "dede4ea4f029d5d36619847dd1e81ea72f4aa8bbf731081a547db1849080ae62"
+    },
+    {
+      "path": "sdk/ontology/actions/pruneVesselTrack.ts",
+      "sha256": "8dab836abb229b61b783fa3fb400f79c711dc0a9b4c323c606576d3ac4286f78"
+    },
+    {
+      "path": "sdk/ontology/actions/updateAircraftPosition.ts",
+      "sha256": "e57b3a3100934329903acc8b205de02acd4d47fa03e720be0d51d64d98313c87"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5e36a009ce7208177f7d683c5ca141d8cd5a18a23b87a9dc322617d9257faf5b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ff5c0db24e67f75bd0d18c6232389d1935154f7f5432267571a65ebfcef50a87"
+    },
+    {
+      "path": "sdk/ontology/objects/AircraftPosition.ts",
+      "sha256": "1363b5311624dbb98aa86705e8b801d2faaab9989af6a6c5317893c19c87bbc8"
+    },
+    {
+      "path": "sdk/ontology/objects/SatelliteTrack.ts",
+      "sha256": "cc2c1be9c836a622bb9f507b8a4a8aacff51745d6ea0a04f9b8d859143dd46fa"
+    },
+    {
+      "path": "sdk/ontology/objects/SeismicEvent.ts",
+      "sha256": "1514017f957478cb531169fde9df541124e6e9dda87018ff5d0100d5cacb1d55"
+    },
+    {
+      "path": "sdk/ontology/objects/VesselTrack.ts",
+      "sha256": "328e83bf8fdd60fe3abed203804cc930716ff80373357091a4d6f2ed8bd16e5d"
+    },
+    {
+      "path": "sdk/ontology/objects/WeatherForecastSlice.ts",
+      "sha256": "4b1ad4bc82387f0ecfc68ea17d37d5c898504467ac078680fb2781445b5ee752"
+    },
+    {
+      "path": "sdk/ontology/objects/WildfireObservation.ts",
+      "sha256": "efc639b40bc4f4044a5906428aef39134e34dac44897d7f935f460801e68c6bd"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
