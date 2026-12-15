@@ -1,0 +1,117 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-otent
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.otentenchikaku.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-otent")
+  (:iri-base "https://itonami.cloud/ns/oten-tenchikaku#")
+
+  (class :oten-tenchikaku/SatelliteTrack
+    (:extends [:kotoba/Resource])
+    (:implements [:oten-tenchikaku/DomainGovernedArtifact])
+    (:primary-key :oten-tenchikaku/entityId)
+    (:required [:oten-tenchikaku/entityId :oten-tenchikaku/noradId :oten-tenchikaku/satelliteName :oten-tenchikaku/orbitType :oten-tenchikaku/ingestedAt :oten-tenchikaku/catalogVersion])
+    (:invariant "Every spatial intelligence record must carry a catalogVersion and ingestedAt timestamp proving it was read from the R2 Iceberg catalog, neve")
+    (:meaning "governed-data-artifact"))
+
+  (class :oten-tenchikaku/SeismicEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:oten-tenchikaku/DomainGovernedArtifact])
+    (:primary-key :oten-tenchikaku/entityId)
+    (:required [:oten-tenchikaku/entityId :oten-tenchikaku/eventName :oten-tenchikaku/magnitude :oten-tenchikaku/depthKm :oten-tenchikaku/occurredAt :oten-tenchikaku/isTsunamiWarning])
+    (:invariant "A record is eligible for globe rendering only when its catalogVersion matches the current Iceberg snapshot and its ingestedAt is within the")
+    (:meaning "data-propagation-constraint"))
+
+  (class :oten-tenchikaku/AircraftPosition
+    (:extends [:kotoba/Resource])
+    (:implements [:oten-tenchikaku/DomainGovernedArtifact])
+    (:primary-key :oten-tenchikaku/entityId)
+    (:required [:oten-tenchikaku/entityId :oten-tenchikaku/icao24 :oten-tenchikaku/callsign :oten-tenchikaku/altitudeM :oten-tenchikaku/velocityMs :oten-tenchikaku/headingDeg :oten-tenchikaku/reportedAt])
+    (:invariant "Weather forecast slices must form a monotonically increasing sequence per modelRun; a slice with a forecastHour lower than its predecessor i")
+    (:meaning "forecast-time-slice"))
+
+  (class :oten-tenchikaku/WildfireObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:oten-tenchikaku/DomainGovernedArtifact])
+    (:primary-key :oten-tenchikaku/entityId)
+    (:required [:oten-tenchikaku/entityId :oten-tenchikaku/fireSatellite :oten-tenchikaku/confidence :oten-tenchikaku/brightnessK :oten-tenchikaku/detectedAt :oten-tenchikaku/isConfirmed])
+    (:invariant "An object is renderable on the WebGPU globe only if it implements the OtenGlobeRenderable interface and its position data has been validated")
+    (:meaning "render-eligibility-interface"))
+
+  (class :oten-tenchikaku/VesselTrack
+    (:extends [:kotoba/Resource])
+    (:implements [:oten-tenchikaku/DomainGovernedArtifact])
+    (:primary-key :oten-tenchikaku/entityId)
+    (:required [:oten-tenchikaku/entityId :oten-tenchikaku/mmsi :oten-tenchikaku/vesselName :oten-tenchikaku/speedKnots :oten-tenchikaku/courseDeg :oten-tenchikaku/positionedAt])
+    (:invariant "A record is pruned when its ingestedAt exceeds the TTL for its object type; pruned records are excluded from the Iceberg manifest and never")
+    (:meaning "stale-data-removal"))
+
+  (class :oten-tenchikaku/WeatherForecastSlice
+    (:extends [:kotoba/Resource])
+    (:implements [:oten-tenchikaku/DomainGovernedArtifact])
+    (:primary-key :oten-tenchikaku/entityId)
+    (:required [:oten-tenchikaku/entityId :oten-tenchikaku/modelRun :oten-tenchikaku/forecastHour :oten-tenchikaku/pressurePa :oten-tenchikaku/windSpeedMs :oten-tenchikaku/precipitationMm :oten-tenchikaku/validAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single GFS forecast time-slice (pressure, wind, rain) stored as an Iceberg partition for 3D weather rendering."))
+
+  (relation :oten-tenchikaku/seismicEventNearbyVessel
+    (:from :oten-tenchikaku/SeismicEvent)
+    (:to :oten-tenchikaku/VesselTrack)
+    (:foreign-key :oten-tenchikaku/entityId))
+
+  (relation :oten-tenchikaku/aircraftPositionOverFire
+    (:from :oten-tenchikaku/AircraftPosition)
+    (:to :oten-tenchikaku/WildfireObservation)
+    (:foreign-key :oten-tenchikaku/entityId))
+
+  (relation :oten-tenchikaku/weatherSliceDrivesVessel
+    (:from :oten-tenchikaku/WeatherForecastSlice)
+    (:to :oten-tenchikaku/VesselTrack)
+    (:foreign-key :oten-tenchikaku/entityId))
+
+  (relation :oten-tenchikaku/wildfireObservationNearbyAircraft
+    (:from :oten-tenchikaku/WildfireObservation)
+    (:to :oten-tenchikaku/AircraftPosition)
+    (:foreign-key :oten-tenchikaku/entityId))
+
+  (action :oten-tenchikaku/ingest-satellite-track
+    (:target :oten-tenchikaku/SatelliteTrack)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a satellite orbit track record from the Oten ingestion pipeline, writing to the R2 Iceberg catalog."))
+
+  (action :oten-tenchikaku/flag-seismic-event
+    (:target :oten-tenchikaku/SeismicEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a seismic event as requiring attention by setting the tsunami warning flag and triggering downstream propagation."))
+
+  (action :oten-tenchikaku/update-aircraft-position
+    (:target :oten-tenchikaku/AircraftPosition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Refreshes the altitude, velocity and heading of an aircraft position record from the latest OpenSky ingest."))
+
+  (action :oten-tenchikaku/confirm-wildfire-observation
+    (:target :oten-tenchikaku/WildfireObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the confirmed flag on a fire detection after ground-truth validation, enabling propagation to the globe renderer."))
+
+  (action :oten-tenchikaku/advance-weather-slice
+    (:target :oten-tenchikaku/WeatherForecastSlice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the forecast hour on a GFS slice to the next model timestep, preparing it for 3D weather rendering."))
+
+  (action :oten-tenchikaku/prune-vessel-track
+    (:target :oten-tenchikaku/VesselTrack)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a vessel track as stale when no AIS fix has been received within the configured TTL, removing it from the globe render."))
+
+)
