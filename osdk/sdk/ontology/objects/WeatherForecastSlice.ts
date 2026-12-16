@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VesselTrack } from './VesselTrack.js';
+import type { AircraftPosition } from './AircraftPosition.js';
+import type { WildfireObservation } from './WildfireObservation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,34 @@ import type {
 
 export namespace WeatherForecastSlice {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'forecastHour'
     | 'governanceStatus'
-    | 'modelRun'
-    | 'precipitationMm'
+    | 'ontologyVerificationState'
     | 'pressurePa'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validAt'
     | 'validationDigest'
+    | 'windDirectionDegrees'
     | 'windSpeedMs';
 
   export interface Links {
-    readonly affectedVessels: VesselTrack.ObjectSet;
+    readonly aircraftPosition: $SingleLinkAccessor<AircraftPosition>;
+    readonly wildfireObservation: $SingleLinkAccessor<WildfireObservation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +85,21 @@ export namespace WeatherForecastSlice {
     /**
      *   property status: active
      *
-     *   display name: 'ModelRun'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly modelRun: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PrecipitationMm'
-     */
-    readonly precipitationMm: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PressurePa'
      */
     readonly pressurePa: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,6 +118,12 @@ export namespace WeatherForecastSlice {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WindDirectionDegrees'
+     */
+    readonly windDirectionDegrees: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface WeatherForecastSlice extends $ObjectTypeDefinition {
     strictProps: WeatherForecastSlice.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WeatherForecastSlice';
-    description: 'A single GFS forecast time-slice (pressure, wind, rain) stored as an Iceberg partition for 3D weather rendering.';
+    description: 'A GFS weather forecast slice ingested via the otent pipeline, representing a temporal slice of atmospheric data for 3D rendering.';
     displayName: 'Weather Forecast Slice';
     icon: {
       type: 'blueprint';
@@ -153,18 +169,25 @@ export interface WeatherForecastSlice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedVessels: $ObjectMetadata.Link<VesselTrack, true>;
+      aircraftPosition: $ObjectMetadata.Link<AircraftPosition, false>;
+      wildfireObservation: $ObjectMetadata.Link<WildfireObservation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +227,21 @@ export interface WeatherForecastSlice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ModelRun'
+       *   display name: 'OntologyVerificationState'
        */
-      modelRun: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PrecipitationMm'
-       */
-      precipitationMm: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PressurePa'
        */
       pressurePa: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,6 +260,12 @@ export interface WeatherForecastSlice extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WindDirectionDegrees'
+       */
+      windDirectionDegrees: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

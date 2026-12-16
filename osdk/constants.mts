@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-otent" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-otent-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.otentenchikaku" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.otentspatialobservation" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiOtent" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Oten Spatial Intelligence" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the Oten (お天道様) globe application that reads satellite, seismic, aviation, fire, vessel and weather data from a Cloudflare R2 Iceberg Data Catalog and renders it on a WebGPU/WebGL2 globe." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/oten-tenchikaku-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Otent Spatial Observation Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for live public spatial intelligence — satellites, earthquakes, aircraft, vessels, wildfires, and weather forecasts — ingested from Cloudflare R2 Data Catalog and rendered on a WebGP" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "otentSpatialObservationToRepositoryAnchor",
+    "fromObject": "SatelliteTrack",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "otentSpatialObservationToCanonicalParent",
+    "fromObject": "SatelliteTrack",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
+export const SDK_PACKAGE_NAME = "@itonami/otent-spatial-observation-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -20,8 +42,8 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "SatelliteTrack": "entityId",
   "SeismicEvent": "entityId",
   "AircraftPosition": "entityId",
-  "WildfireObservation": "entityId",
   "VesselTrack": "entityId",
+  "WildfireObservation": "entityId",
   "WeatherForecastSlice": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
@@ -37,16 +59,16 @@ export const ACTION_BINDINGS = {
     "objectType": "AircraftPosition",
     "primaryKey": "entityId"
   },
+  "prune-vessel-track": {
+    "objectType": "VesselTrack",
+    "primaryKey": "entityId"
+  },
   "confirm-wildfire-observation": {
     "objectType": "WildfireObservation",
     "primaryKey": "entityId"
   },
   "advance-weather-slice": {
     "objectType": "WeatherForecastSlice",
-    "primaryKey": "entityId"
-  },
-  "prune-vessel-track": {
-    "objectType": "VesselTrack",
     "primaryKey": "entityId"
   }
 } as const;

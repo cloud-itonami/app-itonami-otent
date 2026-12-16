@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateAircraftPosition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    altitudeM: {
-      displayName: 'AltitudeM';
+    altitudeMeters: {
+      displayName: 'AltitudeMeters';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     callsign: {
       displayName: 'Callsign';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,23 +59,29 @@ export namespace updateAircraftPosition {
       nullable: false;
       type: 'string';
     };
-    headingDeg: {
-      displayName: 'HeadingDeg';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     icao24: {
       displayName: 'Icao24';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reportedAt: {
-      displayName: 'ReportedAt';
+    lastSeenAt: {
+      displayName: 'LastSeenAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +104,14 @@ export namespace updateAircraftPosition {
   };
 
   /**
-   * Refreshes the altitude, velocity and heading of an aircraft position record from the latest OpenSky ingest.
+   * Update the latest position data for an aircraft from ADS-B ingestion.
    */
   export interface Params {
-    readonly altitudeM: ActionParam.PrimitiveType<'integer'>;
+    readonly altitudeMeters: ActionParam.PrimitiveType<'double'>;
 
     readonly callsign: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,11 +123,13 @@ export namespace updateAircraftPosition {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly headingDeg?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly icao24: ActionParam.PrimitiveType<'string'>;
 
-    readonly reportedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastSeenAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace updateAircraftPosition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Refreshes the altitude, velocity and heading of an aircraft position record from the latest OpenSky ingest.
+     * Update the latest position data for an aircraft from ADS-B ingestion.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateAircraftPosition.Params,
@@ -140,22 +156,24 @@ export namespace updateAircraftPosition {
 }
 
 /**
- * Refreshes the altitude, velocity and heading of an aircraft position record from the latest OpenSky ingest.
+ * Update the latest position data for an aircraft from ADS-B ingestion.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} altitudeM
+ * @param {ActionParam.PrimitiveType<"double">} altitudeMeters
  * @param {ActionParam.PrimitiveType<"string">} callsign
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [headingDeg]
  * @param {ActionParam.PrimitiveType<"string">} icao24
- * @param {ActionParam.PrimitiveType<"timestamp">} [reportedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSeenAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"double">} [velocityMs]
@@ -163,7 +181,7 @@ export namespace updateAircraftPosition {
 export interface updateAircraftPosition extends ActionDefinition<updateAircraftPosition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateAircraftPosition';
-    description: 'Refreshes the altitude, velocity and heading of an aircraft position record from the latest OpenSky ingest.';
+    description: 'Update the latest position data for an aircraft from ADS-B ingestion.';
     displayName: 'Update Aircraft Position';
     modifiedEntities: {
       AircraftPosition: {

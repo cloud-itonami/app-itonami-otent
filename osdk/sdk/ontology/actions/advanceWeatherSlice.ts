@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceWeatherSlice {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,23 +53,23 @@ export namespace advanceWeatherSlice {
       nullable: false;
       type: 'string';
     };
-    modelRun: {
-      displayName: 'ModelRun';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    precipitationMm: {
-      displayName: 'PrecipitationMm';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     pressurePa: {
       displayName: 'PressurePa';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,18 +89,26 @@ export namespace advanceWeatherSlice {
       nullable: false;
       type: 'string';
     };
+    windDirectionDegrees: {
+      displayName: 'WindDirectionDegrees';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     windSpeedMs: {
       displayName: 'WindSpeedMs';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
   };
 
   /**
-   * Advances the forecast hour on a GFS slice to the next model timestep, preparing it for 3D weather rendering.
+   * Advance the weather forecast playback to the next temporal slice.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -107,11 +121,11 @@ export namespace advanceWeatherSlice {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly modelRun: ActionParam.PrimitiveType<'string'>;
-
-    readonly precipitationMm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pressurePa: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -119,13 +133,15 @@ export namespace advanceWeatherSlice {
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly windSpeedMs?: ActionParam.PrimitiveType<'double'> | null;
+    readonly windDirectionDegrees?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly windSpeedMs: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advances the forecast hour on a GFS slice to the next model timestep, preparing it for 3D weather rendering.
+     * Advance the weather forecast playback to the next temporal slice.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceWeatherSlice.Params,
@@ -140,30 +156,32 @@ export namespace advanceWeatherSlice {
 }
 
 /**
- * Advances the forecast hour on a GFS slice to the next model timestep, preparing it for 3D weather rendering.
+ * Advance the weather forecast playback to the next temporal slice.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} forecastHour
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} modelRun
- * @param {ActionParam.PrimitiveType<"double">} [precipitationMm]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} pressurePa
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [validAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} [windSpeedMs]
+ * @param {ActionParam.PrimitiveType<"double">} [windDirectionDegrees]
+ * @param {ActionParam.PrimitiveType<"double">} windSpeedMs
  */
 export interface advanceWeatherSlice extends ActionDefinition<advanceWeatherSlice.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceWeatherSlice';
-    description: 'Advances the forecast hour on a GFS slice to the next model timestep, preparing it for 3D weather rendering.';
+    description: 'Advance the weather forecast playback to the next temporal slice.';
     displayName: 'Advance Weather Slice';
     modifiedEntities: {
       WeatherForecastSlice: {

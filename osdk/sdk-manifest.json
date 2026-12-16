@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-otent-v1",
   "ontologyApiName": "cloudItonamiAppItonamiOtent",
-  "ontologySha256": "78de85c8ac48218b7f1added7fa3b99fad192e968955d8a4862416e10658a010",
-  "ontologyMetadataSha256": "79289fbc60863bfd7cccf7db7725d5732ad68f34d50f643dc40b894a572fcfbd",
-  "sdkTreeSha256": "b08ed149eda443e62e6ac4a783b74b05f7ccf0a244d587bcdadd29c21c1f168a",
-  "fileCount": 20,
+  "ontologySha256": "f9832e7f1ab22a7509183e8fc314436f36720acdb206a40db9c95274a7821a65",
+  "ontologyMetadataSha256": "bee645fc6b1467a60ecf80c127a2ef27d10233646f68e258f5e5e52f711bf092",
+  "sdkTreeSha256": "f1b90f884871b0dce219acba6c5fe5c92e987c123afbd11be0980b3f4a27f59c",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "ae6757bbef6b26f60681748d2595af08e7712d666be26c7b8f29bff7d335fb6e"
+      "sha256": "0296958e73624cad0c6650a970086856a6745859b75bc8d6a2fe10180b37436c"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "463ac21734d5031dae94a69e2fdab07858a28c50217f13f75352f3ae801a25cb"
+      "sha256": "15b69842a073cb44deef1e09aa07d6ef6a55587d175db4444de827c86a9cbf15"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/advanceWeatherSlice.ts",
-      "sha256": "236e5bb4e8ce9d2fdd8be9d7cdd835e1f25f7d420e0dec7ed1e85c21ae8dd20d"
+      "sha256": "30c925f30cffd79517b7e2443a670c89bdb3aaf25e6979ddd8c0ce9b9a8c9e30"
     },
     {
       "path": "sdk/ontology/actions/confirmWildfireObservation.ts",
-      "sha256": "32647d8cec5d1c8b26b7073bb30dac79ca8d9f6a32ecdb130eaac2f51000e3c8"
+      "sha256": "8faf153da235ed0630748202dd1cf43f635dad997e0a1797ed446b3c7568a102"
     },
     {
       "path": "sdk/ontology/actions/flagSeismicEvent.ts",
-      "sha256": "6d96741837952b772db0af657cb881312b48c828558a94577c20e6f3ddebd52d"
+      "sha256": "ea7646fe92fa33034b1f56d878874db1ea0d27ffbc3a4945794b616fc9b0a258"
     },
     {
       "path": "sdk/ontology/actions/ingestSatelliteTrack.ts",
-      "sha256": "dede4ea4f029d5d36619847dd1e81ea72f4aa8bbf731081a547db1849080ae62"
+      "sha256": "dcced321b3e101dcca2f6acda79cbd6dea97b266d216d2e756252972cf964649"
     },
     {
       "path": "sdk/ontology/actions/pruneVesselTrack.ts",
-      "sha256": "8dab836abb229b61b783fa3fb400f79c711dc0a9b4c323c606576d3ac4286f78"
+      "sha256": "0c8456f692a6fa83ac269484979df37efe198b237c64add863eadd52b98e1819"
     },
     {
       "path": "sdk/ontology/actions/updateAircraftPosition.ts",
-      "sha256": "e57b3a3100934329903acc8b205de02acd4d47fa03e720be0d51d64d98313c87"
+      "sha256": "4dcef25e78cd012ecc9808263902f366167320cece9173c8bbacd65e9116fcbe"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "5e36a009ce7208177f7d683c5ca141d8cd5a18a23b87a9dc322617d9257faf5b"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "ff5c0db24e67f75bd0d18c6232389d1935154f7f5432267571a65ebfcef50a87"
+      "sha256": "be443018c7a85057c0aa61a83110b451b191d3777c8708e579ca23750c4b2fc7"
     },
     {
       "path": "sdk/ontology/objects/AircraftPosition.ts",
-      "sha256": "1363b5311624dbb98aa86705e8b801d2faaab9989af6a6c5317893c19c87bbc8"
+      "sha256": "5581d27686ecc5d78910da3207781e5ed9f760b99d72fc66e5bad6a4912ab544"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "9bcac514632d78b37071e0205823c0f62c57e7dc6addd4cc5fd3af508c4e6204"
     },
     {
       "path": "sdk/ontology/objects/SatelliteTrack.ts",
-      "sha256": "cc2c1be9c836a622bb9f507b8a4a8aacff51745d6ea0a04f9b8d859143dd46fa"
+      "sha256": "0ae35f55f5d097a44928373bf7f17c0fbc2a7b21a5f3caa4c40914bef3750267"
     },
     {
       "path": "sdk/ontology/objects/SeismicEvent.ts",
-      "sha256": "1514017f957478cb531169fde9df541124e6e9dda87018ff5d0100d5cacb1d55"
+      "sha256": "19bbb9d0b7b3114251e2dfdbcf1edb8e0909edf09e1fa8e63a754813bfd921a7"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "f94f36707e9421af74623f0d81a9e94fb41b2ee92183a704b4f7531528464ec4"
     },
     {
       "path": "sdk/ontology/objects/VesselTrack.ts",
-      "sha256": "328e83bf8fdd60fe3abed203804cc930716ff80373357091a4d6f2ed8bd16e5d"
+      "sha256": "6123e16335dac72841d6cfa6f88f35bcd1a641cacd28375cb282a151b3152699"
     },
     {
       "path": "sdk/ontology/objects/WeatherForecastSlice.ts",
-      "sha256": "4b1ad4bc82387f0ecfc68ea17d37d5c898504467ac078680fb2781445b5ee752"
+      "sha256": "056429f31603f7207922f10d630c6baf1f0c5fab148f0b1053304d94574eb14f"
     },
     {
       "path": "sdk/ontology/objects/WildfireObservation.ts",
-      "sha256": "efc639b40bc4f4044a5906428aef39134e34dac44897d7f935f460801e68c6bd"
+      "sha256": "d73aeaba5d888cd2acd6a639fc2e5797528a199529802b83e5aeef7917b957f0"
     },
     {
       "path": "sdk/ontology/queries.ts",

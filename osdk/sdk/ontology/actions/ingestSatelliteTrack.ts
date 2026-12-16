@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestSatelliteTrack {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    catalogVersion: {
-      displayName: 'CatalogVersion';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -50,8 +50,14 @@ export namespace ingestSatelliteTrack {
     ingestedAt: {
       displayName: 'IngestedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    isOperational: {
+      displayName: 'IsOperational';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     noradId: {
       displayName: 'NoradId';
@@ -59,10 +65,22 @@ export namespace ingestSatelliteTrack {
       nullable: false;
       type: 'integer';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     orbitType: {
       displayName: 'OrbitType';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     satelliteName: {
@@ -86,10 +104,10 @@ export namespace ingestSatelliteTrack {
   };
 
   /**
-   * Creates or updates a satellite orbit track record from the Oten ingestion pipeline, writing to the R2 Iceberg catalog.
+   * Ingest a new satellite orbital track from the R2 Data Catalog into the ontology.
    */
   export interface Params {
-    readonly catalogVersion?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,11 +119,17 @@ export namespace ingestSatelliteTrack {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ingestedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly noradId: ActionParam.PrimitiveType<'integer'>;
 
-    readonly orbitType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly orbitType?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly satelliteName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace ingestSatelliteTrack {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates a satellite orbit track record from the Oten ingestion pipeline, writing to the R2 Iceberg catalog.
+     * Ingest a new satellite orbital track from the R2 Data Catalog into the ontology.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestSatelliteTrack.Params,
@@ -132,21 +156,24 @@ export namespace ingestSatelliteTrack {
 }
 
 /**
- * Creates or updates a satellite orbit track record from the Oten ingestion pipeline, writing to the R2 Iceberg catalog.
+ * Ingest a new satellite orbital track from the R2 Data Catalog into the ontology.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [catalogVersion]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} ingestedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
  * @param {ActionParam.PrimitiveType<"integer">} noradId
- * @param {ActionParam.PrimitiveType<"string">} orbitType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [orbitType]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} satelliteName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace ingestSatelliteTrack {
 export interface ingestSatelliteTrack extends ActionDefinition<ingestSatelliteTrack.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestSatelliteTrack';
-    description: 'Creates or updates a satellite orbit track record from the Oten ingestion pipeline, writing to the R2 Iceberg catalog.';
+    description: 'Ingest a new satellite orbital track from the R2 Data Catalog into the ontology.';
     displayName: 'Ingest Satellite Track';
     modifiedEntities: {
       SatelliteTrack: {

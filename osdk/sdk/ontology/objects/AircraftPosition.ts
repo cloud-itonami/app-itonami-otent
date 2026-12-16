@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WildfireObservation } from './WildfireObservation.js';
+import type { WeatherForecastSlice } from './WeatherForecastSlice.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,38 +17,45 @@ import type {
 
 export namespace AircraftPosition {
   export type PropertyKeys =
-    | 'altitudeM'
+    | 'altitudeMeters'
     | 'callsign'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'headingDeg'
     | 'icao24'
-    | 'reportedAt'
+    | 'lastSeenAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'velocityMs';
 
   export interface Links {
-    readonly fireObservation: $SingleLinkAccessor<WildfireObservation>;
-    readonly overfiringAircraft: WildfireObservation.ObjectSet;
+    readonly weatherSlices: WeatherForecastSlice.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AltitudeM'
+     *   display name: 'AltitudeMeters'
      */
-    readonly altitudeM: $PropType['integer'] | undefined;
+    readonly altitudeMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Callsign'
      */
     readonly callsign: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +89,27 @@ export namespace AircraftPosition {
     /**
      *   property status: active
      *
-     *   display name: 'HeadingDeg'
-     */
-    readonly headingDeg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'Icao24'
      */
     readonly icao24: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedAt'
+     *   display name: 'LastSeenAt'
      */
-    readonly reportedAt: $PropType['timestamp'] | undefined;
+    readonly lastSeenAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -145,7 +158,7 @@ export interface AircraftPosition extends $ObjectTypeDefinition {
     strictProps: AircraftPosition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AircraftPosition';
-    description: 'A live aircraft position report ingested from OpenSky Network and stored in the Iceberg catalog.';
+    description: 'Aircraft position report ingested from OpenSky Network via the otent pipeline, representing live ADS-B data.';
     displayName: 'Aircraft Position';
     icon: {
       type: 'blueprint';
@@ -154,14 +167,13 @@ export interface AircraftPosition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fireObservation: $ObjectMetadata.Link<WildfireObservation, false>;
-      overfiringAircraft: $ObjectMetadata.Link<WildfireObservation, true>;
+      weatherSlices: $ObjectMetadata.Link<WeatherForecastSlice, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,15 +182,21 @@ export interface AircraftPosition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AltitudeM'
+       *   display name: 'AltitudeMeters'
        */
-      altitudeM: $PropertyDef<'integer', 'nullable', 'single'>;
+      altitudeMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Callsign'
        */
       callsign: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,21 +230,27 @@ export interface AircraftPosition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeadingDeg'
-       */
-      headingDeg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Icao24'
        */
       icao24: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedAt'
+       *   display name: 'LastSeenAt'
        */
-      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSeenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

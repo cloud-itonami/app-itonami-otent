@@ -1,6 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { WildfireObservation } from './WildfireObservation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +19,35 @@ import type {
 
 export namespace SatelliteTrack {
   export type PropertyKeys =
-    | 'catalogVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'ingestedAt'
+    | 'isOperational'
     | 'noradId'
+    | 'ontologyVerificationState'
     | 'orbitType'
+    | 'repositoryAnchorId'
     | 'satelliteName'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly observations: WildfireObservation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogVersion: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,15 +87,33 @@ export namespace SatelliteTrack {
     /**
      *   property status: active
      *
+     *   display name: 'IsOperational'
+     */
+    readonly isOperational: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NoradId'
      */
     readonly noradId: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OrbitType'
      */
     readonly orbitType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +162,7 @@ export interface SatelliteTrack extends $ObjectTypeDefinition {
     strictProps: SatelliteTrack.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SatelliteTrack';
-    description: 'A single satellite orbit track ingested from CelesTrak via the Oten catalog pipeline and stored as an Iceberg partition.';
+    description: "A satellite orbital track ingested from CelesTrak via the otent pipeline, representing a single satellite's position over time.";
     displayName: 'Satellite Track';
     icon: {
       type: 'blueprint';
@@ -143,12 +171,16 @@ export interface SatelliteTrack extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      observations: $ObjectMetadata.Link<WildfireObservation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -156,9 +188,9 @@ export interface SatelliteTrack extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +230,33 @@ export interface SatelliteTrack extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsOperational'
+       */
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NoradId'
        */
       noradId: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OrbitType'
        */
       orbitType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
