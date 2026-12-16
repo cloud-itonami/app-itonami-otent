@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace pruneVesselTrack {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    courseDeg: {
-      displayName: 'CourseDeg';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,22 +47,40 @@ export namespace pruneVesselTrack {
       nullable: false;
       type: 'string';
     };
+    headingDegrees: {
+      displayName: 'HeadingDegrees';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    lastSeenAt: {
+      displayName: 'LastSeenAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     mmsi: {
       displayName: 'Mmsi';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    positionedAt: {
-      displayName: 'PositionedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     speedKnots: {
       displayName: 'SpeedKnots';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
     updatedAt: {
@@ -86,10 +104,10 @@ export namespace pruneVesselTrack {
   };
 
   /**
-   * Marks a vessel track as stale when no AIS fix has been received within the configured TTL, removing it from the globe render.
+   * Remove stale vessel track data beyond the configured retention window.
    */
   export interface Params {
-    readonly courseDeg?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,11 +119,17 @@ export namespace pruneVesselTrack {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly headingDegrees: ActionParam.PrimitiveType<'double'>;
+
+    readonly lastSeenAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly mmsi: ActionParam.PrimitiveType<'integer'>;
 
-    readonly positionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly speedKnots: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly speedKnots?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace pruneVesselTrack {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a vessel track as stale when no AIS fix has been received within the configured TTL, removing it from the globe render.
+     * Remove stale vessel track data beyond the configured retention window.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: pruneVesselTrack.Params,
@@ -132,21 +156,24 @@ export namespace pruneVesselTrack {
 }
 
 /**
- * Marks a vessel track as stale when no AIS fix has been received within the configured TTL, removing it from the globe render.
+ * Remove stale vessel track data beyond the configured retention window.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [courseDeg]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"double">} headingDegrees
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSeenAt]
  * @param {ActionParam.PrimitiveType<"integer">} mmsi
- * @param {ActionParam.PrimitiveType<"timestamp">} [positionedAt]
- * @param {ActionParam.PrimitiveType<"double">} speedKnots
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [speedKnots]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} vesselName
@@ -154,7 +181,7 @@ export namespace pruneVesselTrack {
 export interface pruneVesselTrack extends ActionDefinition<pruneVesselTrack.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'pruneVesselTrack';
-    description: 'Marks a vessel track as stale when no AIS fix has been received within the configured TTL, removing it from the globe render.';
+    description: 'Remove stale vessel track data beyond the configured retention window.';
     displayName: 'Prune Vessel Track';
     modifiedEntities: {
       VesselTrack: {

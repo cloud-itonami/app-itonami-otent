@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AircraftPosition } from './AircraftPosition.js';
+import type { SatelliteTrack } from './SatelliteTrack.js';
+import type { WeatherForecastSlice } from './WeatherForecastSlice.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +19,24 @@ import type {
 export namespace WildfireObservation {
   export type PropertyKeys =
     | 'brightnessK'
+    | 'canonicalTargetId'
     | 'confidence'
     | 'createdAt'
     | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fireSatellite'
+    | 'fireName'
     | 'governanceStatus'
     | 'isConfirmed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fireObservation: $SingleLinkAccessor<AircraftPosition>;
-    readonly nearbyAircraft: AircraftPosition.ObjectSet;
+    readonly satelliteTrack: $SingleLinkAccessor<SatelliteTrack>;
+    readonly weatherSlices: WeatherForecastSlice.ObjectSet;
   }
 
   export interface Props {
@@ -42,6 +46,12 @@ export namespace WildfireObservation {
      *   display name: 'BrightnessK'
      */
     readonly brightnessK: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +91,9 @@ export namespace WildfireObservation {
     /**
      *   property status: active
      *
-     *   display name: 'FireSatellite'
+     *   display name: 'FireName'
      */
-    readonly fireSatellite: $PropType['string'] | undefined;
+    readonly fireName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +106,18 @@ export namespace WildfireObservation {
      *   display name: 'IsConfirmed'
      */
     readonly isConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -138,7 +160,7 @@ export interface WildfireObservation extends $ObjectTypeDefinition {
     strictProps: WildfireObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WildfireObservation';
-    description: 'A fire detection observation from NASA FIRMS ingested into the Oten data lake.';
+    description: 'A wildfire observation ingested from NASA FIRMS via the otent pipeline, representing active fire detection.';
     displayName: 'Wildfire Observation';
     icon: {
       type: 'blueprint';
@@ -147,14 +169,14 @@ export interface WildfireObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fireObservation: $ObjectMetadata.Link<AircraftPosition, false>;
-      nearbyAircraft: $ObjectMetadata.Link<AircraftPosition, true>;
+      satelliteTrack: $ObjectMetadata.Link<SatelliteTrack, false>;
+      weatherSlices: $ObjectMetadata.Link<WeatherForecastSlice, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -166,6 +188,12 @@ export interface WildfireObservation extends $ObjectTypeDefinition {
        *   display name: 'BrightnessK'
        */
       brightnessK: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +233,9 @@ export interface WildfireObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FireSatellite'
+       *   display name: 'FireName'
        */
-      fireSatellite: $PropertyDef<'string', 'nullable', 'single'>;
+      fireName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +248,18 @@ export interface WildfireObservation extends $ObjectTypeDefinition {
        *   display name: 'IsConfirmed'
        */
       isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

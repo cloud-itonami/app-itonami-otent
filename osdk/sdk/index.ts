@@ -13,6 +13,8 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   AircraftPosition,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SatelliteTrack,
   SeismicEvent,
   VesselTrack,

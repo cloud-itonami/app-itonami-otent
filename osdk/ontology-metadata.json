@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-weather-slice": {
       "apiName": "advance-weather-slice",
-      "description": "Advances the forecast hour on a GFS slice to the next model timestep, preparing it for 3D weather rendering.",
+      "description": "Advance the weather forecast playback to the next temporal slice.",
       "displayName": "Advance Weather Slice",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,21 +118,12 @@
             }
           }
         },
-        "modelRun": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModelRun",
-          "required": true,
-          "typeClasses": []
-        },
-        "precipitationMm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PrecipitationMm",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -134,6 +134,15 @@
           "description": "",
           "displayName": "PressurePa",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -163,13 +172,22 @@
           "required": true,
           "typeClasses": []
         },
+        "windDirectionDegrees": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WindDirectionDegrees",
+          "required": false,
+          "typeClasses": []
+        },
         "windSpeedMs": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "WindSpeedMs",
-          "required": false,
+          "required": true,
           "typeClasses": []
         }
       },
@@ -178,7 +196,7 @@
     },
     "confirm-wildfire-observation": {
       "apiName": "confirm-wildfire-observation",
-      "description": "Sets the confirmed flag on a fire detection after ground-truth validation, enabling propagation to the globe renderer.",
+      "description": "Confirm a wildfire observation after ground-truth validation.",
       "displayName": "Confirm Wildfire Observation",
       "operations": [
         {
@@ -194,6 +212,15 @@
           "description": "",
           "displayName": "BrightnessK",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "confidence": {
@@ -268,12 +295,12 @@
             }
           }
         },
-        "fireSatellite": {
+        "fireName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FireSatellite",
+          "displayName": "FireName",
           "required": true,
           "typeClasses": []
         },
@@ -321,6 +348,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -345,7 +390,7 @@
     },
     "flag-seismic-event": {
       "apiName": "flag-seismic-event",
-      "description": "Marks a seismic event as requiring attention by setting the tsunami warning flag and triggering downstream propagation.",
+      "description": "Flag a seismic event for manual review and escalation.",
       "displayName": "Flag Seismic Event",
       "operations": [
         {
@@ -354,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -461,12 +515,12 @@
             }
           }
         },
-        "isTsunamiWarning": {
+        "isFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsTsunamiWarning",
+          "displayName": "IsFlagged",
           "required": false,
           "typeClasses": []
         },
@@ -485,6 +539,24 @@
           },
           "description": "",
           "displayName": "OccurredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +584,7 @@
     },
     "ingest-satellite-track": {
       "apiName": "ingest-satellite-track",
-      "description": "Creates or updates a satellite orbit track record from the Oten ingestion pipeline, writing to the R2 Iceberg catalog.",
+      "description": "Ingest a new satellite orbital track from the R2 Data Catalog into the ontology.",
       "displayName": "Ingest Satellite Track",
       "operations": [
         {
@@ -521,12 +593,12 @@
         }
       ],
       "parameters": {
-        "catalogVersion": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CatalogVersion",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -625,6 +697,15 @@
           },
           "description": "",
           "displayName": "IngestedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "isOperational": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsOperational",
           "required": false,
           "typeClasses": []
         },
@@ -637,13 +718,31 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "orbitType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "OrbitType",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "satelliteName": {
@@ -679,7 +778,7 @@
     },
     "prune-vessel-track": {
       "apiName": "prune-vessel-track",
-      "description": "Marks a vessel track as stale when no AIS fix has been received within the configured TTL, removing it from the globe render.",
+      "description": "Remove stale vessel track data beyond the configured retention window.",
       "displayName": "Prune Vessel Track",
       "operations": [
         {
@@ -688,12 +787,12 @@
         }
       ],
       "parameters": {
-        "courseDeg": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CourseDeg",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -786,6 +885,24 @@
             }
           }
         },
+        "headingDegrees": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HeadingDegrees",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastSeenAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastSeenAt",
+          "required": false,
+          "typeClasses": []
+        },
         "mmsi": {
           "dataType": {
             "type": "integer"
@@ -795,12 +912,21 @@
           "required": true,
           "typeClasses": []
         },
-        "positionedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PositionedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -810,7 +936,7 @@
           },
           "description": "",
           "displayName": "SpeedKnots",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -846,7 +972,7 @@
     },
     "update-aircraft-position": {
       "apiName": "update-aircraft-position",
-      "description": "Refreshes the altitude, velocity and heading of an aircraft position record from the latest OpenSky ingest.",
+      "description": "Update the latest position data for an aircraft from ADS-B ingestion.",
       "displayName": "Update Aircraft Position",
       "operations": [
         {
@@ -855,12 +981,12 @@
         }
       ],
       "parameters": {
-        "altitudeM": {
+        "altitudeMeters": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AltitudeM",
+          "displayName": "AltitudeMeters",
           "required": true,
           "typeClasses": []
         },
@@ -871,6 +997,15 @@
           "description": "",
           "displayName": "Callsign",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -962,15 +1097,6 @@
             }
           }
         },
-        "headingDeg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "HeadingDeg",
-          "required": false,
-          "typeClasses": []
-        },
         "icao24": {
           "dataType": {
             "type": "string"
@@ -980,12 +1106,30 @@
           "required": true,
           "typeClasses": []
         },
-        "reportedAt": {
+        "lastSeenAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReportedAt",
+          "displayName": "LastSeenAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1023,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-otent under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AircraftPosition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,20 +1278,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "overfiringAircraft",
+          "apiName": "weatherSlices",
           "cardinality": "MANY",
-          "displayName": "overfiringAircraft",
-          "linkTypeRid": "ri.AircraftPosition.aircraft-position-over-fire.WildfireObservation",
-          "objectTypeApiName": "WildfireObservation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "fireObservation",
-          "cardinality": "ONE",
-          "displayName": "fireObservation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WildfireObservation.wildfire-observation-nearby-aircraft.AircraftPosition",
-          "objectTypeApiName": "WildfireObservation",
+          "displayName": "weatherSlices",
+          "linkTypeRid": "ri.AircraftPosition.aircraft-position-over-weather-slice.WeatherForecastSlice",
+          "objectTypeApiName": "WeatherForecastSlice",
           "status": "ACTIVE"
         }
       ],
@@ -1163,7 +1290,7 @@
         "aliases": [],
         "apiName": "AircraftPosition",
         "datasources": [],
-        "description": "A live aircraft position report ingested from OpenSky Network and stored in the Iceberg catalog.",
+        "description": "Aircraft position report ingested from OpenSky Network via the otent pipeline, representing live ADS-B data.",
         "displayName": "Aircraft Position",
         "icon": {
           "color": "#2D72D2",
@@ -1173,12 +1300,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "altitudeM": {
+          "altitudeMeters": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "AltitudeM",
-            "rid": "ri.AircraftPosition.altitudeM",
+            "displayName": "AltitudeMeters",
+            "rid": "ri.AircraftPosition.altitudeMeters",
             "status": {
               "type": "active"
             },
@@ -1191,6 +1318,18 @@
             },
             "displayName": "Callsign",
             "rid": "ri.AircraftPosition.callsign",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AircraftPosition.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1257,18 +1396,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "headingDeg": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "HeadingDeg",
-            "rid": "ri.AircraftPosition.headingDeg",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "icao24": {
             "dataType": {
               "type": "string"
@@ -1281,12 +1408,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportedAt": {
+          "lastSeenAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReportedAt",
-            "rid": "ri.AircraftPosition.reportedAt",
+            "displayName": "LastSeenAt",
+            "rid": "ri.AircraftPosition.lastSeenAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AircraftPosition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AircraftPosition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1339,19 +1490,46 @@
     "SatelliteTrack": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "observations",
+          "cardinality": "MANY",
+          "displayName": "observations",
+          "linkTypeRid": "ri.SatelliteTrack.satellite-track-has-observation.WildfireObservation",
+          "objectTypeApiName": "WildfireObservation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.otent-spatial-observation-to-repository-anchor.SatelliteTrack",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.otent-spatial-observation-to-canonical-parent.SatelliteTrack",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "SatelliteTrack",
         "datasources": [],
-        "description": "A single satellite orbit track ingested from CelesTrak via the Oten catalog pipeline and stored as an Iceberg partition.",
+        "description": "A satellite orbital track ingested from CelesTrak via the otent pipeline, representing a single satellite's position over time.",
         "displayName": "Satellite Track",
         "icon": {
           "color": "#2D72D2",
@@ -1361,12 +1539,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogVersion": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogVersion",
-            "rid": "ri.SatelliteTrack.catalogVersion",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SatelliteTrack.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1445,6 +1623,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isOperational": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsOperational",
+            "rid": "ri.SatelliteTrack.isOperational",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "noradId": {
             "dataType": {
               "type": "integer"
@@ -1457,12 +1647,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SatelliteTrack.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "orbitType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OrbitType",
             "rid": "ri.SatelliteTrack.orbitType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SatelliteTrack.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1515,7 +1729,7 @@
     "SeismicEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1530,13 +1744,22 @@
           "linkTypeRid": "ri.SeismicEvent.seismic-event-nearby-vessel.VesselTrack",
           "objectTypeApiName": "VesselTrack",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "vesselTrack",
+          "cardinality": "ONE",
+          "displayName": "vesselTrack",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VesselTrack.vessel-track-nearby-seismic-event.SeismicEvent",
+          "objectTypeApiName": "VesselTrack",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "SeismicEvent",
         "datasources": [],
-        "description": "An earthquake or other seismic event sourced from USGS via the Oten ingestion pipeline.",
+        "description": "An earthquake or seismic event recorded by USGS and ingested through the otent data lake pipeline.",
         "displayName": "Seismic Event",
         "icon": {
           "color": "#2D72D2",
@@ -1546,6 +1769,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeismicEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1630,12 +1865,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTsunamiWarning": {
+          "isFlagged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsTsunamiWarning",
-            "rid": "ri.SeismicEvent.isTsunamiWarning",
+            "displayName": "IsFlagged",
+            "rid": "ri.SeismicEvent.isFlagged",
             "status": {
               "type": "active"
             },
@@ -1660,6 +1895,30 @@
             },
             "displayName": "OccurredAt",
             "rid": "ri.SeismicEvent.occurredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeismicEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeismicEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1700,7 +1959,7 @@
     "VesselTrack": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1718,12 +1977,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "drivingForecast",
-          "cardinality": "ONE",
-          "displayName": "drivingForecast",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WeatherForecastSlice.weather-slice-drives-vessel.VesselTrack",
-          "objectTypeApiName": "WeatherForecastSlice",
+          "apiName": "seismicEvents",
+          "cardinality": "MANY",
+          "displayName": "seismicEvents",
+          "linkTypeRid": "ri.VesselTrack.vessel-track-nearby-seismic-event.SeismicEvent",
+          "objectTypeApiName": "SeismicEvent",
           "status": "ACTIVE"
         }
       ],
@@ -1731,7 +1989,7 @@
         "aliases": [],
         "apiName": "VesselTrack",
         "datasources": [],
-        "description": "An AIS vessel track ingested from public maritime data and stored in the Iceberg catalog.",
+        "description": "Maritime vessel track ingested from AIS data via the otent pipeline, representing ship movement over time.",
         "displayName": "Vessel Track",
         "icon": {
           "color": "#2D72D2",
@@ -1741,12 +1999,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "courseDeg": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CourseDeg",
-            "rid": "ri.VesselTrack.courseDeg",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VesselTrack.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1813,6 +2071,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "headingDegrees": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "HeadingDegrees",
+            "rid": "ri.VesselTrack.headingDegrees",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSeenAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSeenAt",
+            "rid": "ri.VesselTrack.lastSeenAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "mmsi": {
             "dataType": {
               "type": "integer"
@@ -1825,12 +2107,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "positionedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PositionedAt",
-            "rid": "ri.VesselTrack.positionedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VesselTrack.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VesselTrack.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1895,7 +2189,7 @@
     "WeatherForecastSlice": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1904,11 +2198,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "affectedVessels",
-          "cardinality": "MANY",
-          "displayName": "affectedVessels",
-          "linkTypeRid": "ri.WeatherForecastSlice.weather-slice-drives-vessel.VesselTrack",
-          "objectTypeApiName": "VesselTrack",
+          "apiName": "aircraftPosition",
+          "cardinality": "ONE",
+          "displayName": "aircraftPosition",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AircraftPosition.aircraft-position-over-weather-slice.WeatherForecastSlice",
+          "objectTypeApiName": "AircraftPosition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "wildfireObservation",
+          "cardinality": "ONE",
+          "displayName": "wildfireObservation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WildfireObservation.wildfire-observation-under-weather-slice.WeatherForecastSlice",
+          "objectTypeApiName": "WildfireObservation",
           "status": "ACTIVE"
         }
       ],
@@ -1916,7 +2220,7 @@
         "aliases": [],
         "apiName": "WeatherForecastSlice",
         "datasources": [],
-        "description": "A single GFS forecast time-slice (pressure, wind, rain) stored as an Iceberg partition for 3D weather rendering.",
+        "description": "A GFS weather forecast slice ingested via the otent pipeline, representing a temporal slice of atmospheric data for 3D rendering.",
         "displayName": "Weather Forecast Slice",
         "icon": {
           "color": "#2D72D2",
@@ -1926,6 +2230,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WeatherForecastSlice.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1998,24 +2314,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modelRun": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModelRun",
-            "rid": "ri.WeatherForecastSlice.modelRun",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "precipitationMm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PrecipitationMm",
-            "rid": "ri.WeatherForecastSlice.precipitationMm",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WeatherForecastSlice.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2028,6 +2332,18 @@
             },
             "displayName": "PressurePa",
             "rid": "ri.WeatherForecastSlice.pressurePa",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WeatherForecastSlice.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2070,6 +2386,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "windDirectionDegrees": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WindDirectionDegrees",
+            "rid": "ri.WeatherForecastSlice.windDirectionDegrees",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "windSpeedMs": {
             "dataType": {
               "type": "double"
@@ -2092,7 +2420,7 @@
     "WildfireObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2101,20 +2429,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "fireObservation",
+          "apiName": "satelliteTrack",
           "cardinality": "ONE",
-          "displayName": "fireObservation",
+          "displayName": "satelliteTrack",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AircraftPosition.aircraft-position-over-fire.WildfireObservation",
-          "objectTypeApiName": "AircraftPosition",
+          "linkTypeRid": "ri.SatelliteTrack.satellite-track-has-observation.WildfireObservation",
+          "objectTypeApiName": "SatelliteTrack",
           "status": "ACTIVE"
         },
         {
-          "apiName": "nearbyAircraft",
+          "apiName": "weatherSlices",
           "cardinality": "MANY",
-          "displayName": "nearbyAircraft",
-          "linkTypeRid": "ri.WildfireObservation.wildfire-observation-nearby-aircraft.AircraftPosition",
-          "objectTypeApiName": "AircraftPosition",
+          "displayName": "weatherSlices",
+          "linkTypeRid": "ri.WildfireObservation.wildfire-observation-under-weather-slice.WeatherForecastSlice",
+          "objectTypeApiName": "WeatherForecastSlice",
           "status": "ACTIVE"
         }
       ],
@@ -2122,7 +2450,7 @@
         "aliases": [],
         "apiName": "WildfireObservation",
         "datasources": [],
-        "description": "A fire detection observation from NASA FIRMS ingested into the Oten data lake.",
+        "description": "A wildfire observation ingested from NASA FIRMS via the otent pipeline, representing active fire detection.",
         "displayName": "Wildfire Observation",
         "icon": {
           "color": "#2D72D2",
@@ -2138,6 +2466,18 @@
             },
             "displayName": "BrightnessK",
             "rid": "ri.WildfireObservation.brightnessK",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WildfireObservation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2216,12 +2556,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fireSatellite": {
+          "fireName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FireSatellite",
-            "rid": "ri.WildfireObservation.fireSatellite",
+            "displayName": "FireName",
+            "rid": "ri.WildfireObservation.fireName",
             "status": {
               "type": "active"
             },
@@ -2246,6 +2586,30 @@
             },
             "displayName": "IsConfirmed",
             "rid": "ri.WildfireObservation.isConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WildfireObservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WildfireObservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2282,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "otentSpatialObservationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "otentSpatialObservationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.otent-spatial-observation-to-repository-anchor.SatelliteTrack",
+          "objectTypeApiName": "SatelliteTrack",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "otentSpatialObservationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "otentSpatialObservationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.otent-spatial-observation-to-canonical-parent.SatelliteTrack",
+          "objectTypeApiName": "SatelliteTrack",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOtent",
-    "description": "Ontology for the Oten (お天道様) globe application that reads satellite, seismic, aviation, fire, vessel and weather data from a Cloudflare R2 Iceberg Data Catalog and renders it on a WebGPU/WebGL2 globe.",
-    "displayName": "Oten Spatial Intelligence",
+    "description": "Governed ontology for live public spatial intelligence — satellites, earthquakes, aircraft, vessels, wildfires, and weather forecasts — ingested from Cloudflare R2 Data Catalog and rendered on a WebGP",
+    "displayName": "Otent Spatial Observation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-otent-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SeismicEvent } from './SeismicEvent.js';
-import type { WeatherForecastSlice } from './WeatherForecastSlice.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +17,34 @@ import type {
 
 export namespace VesselTrack {
   export type PropertyKeys =
-    | 'courseDeg'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'headingDegrees'
+    | 'lastSeenAt'
     | 'mmsi'
-    | 'positionedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'speedKnots'
     | 'updatedAt'
     | 'validationDigest'
     | 'vesselName';
 
   export interface Links {
-    readonly drivingForecast: $SingleLinkAccessor<WeatherForecastSlice>;
     readonly seismicEvent: $SingleLinkAccessor<SeismicEvent>;
+    readonly seismicEvents: SeismicEvent.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CourseDeg'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly courseDeg: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +78,33 @@ export namespace VesselTrack {
     /**
      *   property status: active
      *
+     *   display name: 'HeadingDegrees'
+     */
+    readonly headingDegrees: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastSeenAt'
+     */
+    readonly lastSeenAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Mmsi'
      */
     readonly mmsi: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly positionedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +159,7 @@ export interface VesselTrack extends $ObjectTypeDefinition {
     strictProps: VesselTrack.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VesselTrack';
-    description: 'An AIS vessel track ingested from public maritime data and stored in the Iceberg catalog.';
+    description: 'Maritime vessel track ingested from AIS data via the otent pipeline, representing ship movement over time.';
     displayName: 'Vessel Track';
     icon: {
       type: 'blueprint';
@@ -148,14 +168,14 @@ export interface VesselTrack extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivingForecast: $ObjectMetadata.Link<WeatherForecastSlice, false>;
       seismicEvent: $ObjectMetadata.Link<SeismicEvent, false>;
+      seismicEvents: $ObjectMetadata.Link<SeismicEvent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +184,9 @@ export interface VesselTrack extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CourseDeg'
+       *   display name: 'CanonicalTargetId'
        */
-      courseDeg: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +220,33 @@ export interface VesselTrack extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HeadingDegrees'
+       */
+      headingDegrees: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastSeenAt'
+       */
+      lastSeenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Mmsi'
        */
       mmsi: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      positionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

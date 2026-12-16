@@ -17,6 +17,7 @@ import type {
 
 export namespace SeismicEvent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'depthKm'
     | 'egressPermitted'
@@ -24,17 +25,26 @@ export namespace SeismicEvent {
     | 'eventName'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTsunamiWarning'
+    | 'isFlagged'
     | 'magnitude'
     | 'occurredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly nearbyVessels: VesselTrack.ObjectSet;
+    readonly vesselTrack: $SingleLinkAccessor<VesselTrack>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +90,9 @@ export namespace SeismicEvent {
     /**
      *   property status: active
      *
-     *   display name: 'IsTsunamiWarning'
+     *   display name: 'IsFlagged'
      */
-    readonly isTsunamiWarning: $PropType['boolean'] | undefined;
+    readonly isFlagged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +105,18 @@ export namespace SeismicEvent {
      *   display name: 'OccurredAt'
      */
     readonly occurredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +159,7 @@ export interface SeismicEvent extends $ObjectTypeDefinition {
     strictProps: SeismicEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeismicEvent';
-    description: 'An earthquake or other seismic event sourced from USGS via the Oten ingestion pipeline.';
+    description: 'An earthquake or seismic event recorded by USGS and ingested through the otent data lake pipeline.';
     displayName: 'Seismic Event';
     icon: {
       type: 'blueprint';
@@ -146,18 +168,25 @@ export interface SeismicEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       nearbyVessels: $ObjectMetadata.Link<VesselTrack, true>;
+      vesselTrack: $ObjectMetadata.Link<VesselTrack, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +232,9 @@ export interface SeismicEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTsunamiWarning'
+       *   display name: 'IsFlagged'
        */
-      isTsunamiWarning: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +247,18 @@ export interface SeismicEvent extends $ObjectTypeDefinition {
        *   display name: 'OccurredAt'
        */
       occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

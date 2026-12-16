@@ -17,6 +17,12 @@ export namespace confirmWildfireObservation {
       nullable: false;
       type: 'double';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidence: {
       displayName: 'Confidence';
       multiplicity: false;
@@ -53,8 +59,8 @@ export namespace confirmWildfireObservation {
       nullable: false;
       type: 'string';
     };
-    fireSatellite: {
-      displayName: 'FireSatellite';
+    fireName: {
+      displayName: 'FireName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,6 +77,18 @@ export namespace confirmWildfireObservation {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -86,10 +104,12 @@ export namespace confirmWildfireObservation {
   };
 
   /**
-   * Sets the confirmed flag on a fire detection after ground-truth validation, enabling propagation to the globe renderer.
+   * Confirm a wildfire observation after ground-truth validation.
    */
   export interface Params {
     readonly brightnessK: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly confidence: ActionParam.PrimitiveType<'double'>;
 
@@ -103,11 +123,15 @@ export namespace confirmWildfireObservation {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fireSatellite: ActionParam.PrimitiveType<'string'>;
+    readonly fireName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace confirmWildfireObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets the confirmed flag on a fire detection after ground-truth validation, enabling propagation to the globe renderer.
+     * Confirm a wildfire observation after ground-truth validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: confirmWildfireObservation.Params,
@@ -132,29 +156,32 @@ export namespace confirmWildfireObservation {
 }
 
 /**
- * Sets the confirmed flag on a fire detection after ground-truth validation, enabling propagation to the globe renderer.
+ * Confirm a wildfire observation after ground-truth validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} brightnessK
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidence
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fireSatellite
+ * @param {ActionParam.PrimitiveType<"string">} fireName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isConfirmed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface confirmWildfireObservation extends ActionDefinition<confirmWildfireObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'confirmWildfireObservation';
-    description: 'Sets the confirmed flag on a fire detection after ground-truth validation, enabling propagation to the globe renderer.';
+    description: 'Confirm a wildfire observation after ground-truth validation.';
     displayName: 'Confirm Wildfire Observation';
     modifiedEntities: {
       WildfireObservation: {

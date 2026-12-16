@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-otent under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,24 @@ export const objSatelliteTrack = defineObject({
   apiName: "SatelliteTrack",
   displayName: "Satellite Track",
   pluralDisplayName: "Satellite Tracks",
-  description: "A single satellite orbit track ingested from CelesTrak via the Oten catalog pipeline and stored as an Iceberg partition.",
+  description: "A satellite orbital track ingested from CelesTrak via the otent pipeline, representing a single satellite's position over time.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    noradId: int(),
     satelliteName: str(),
-    orbitType: str(),
+    noradId: int(),
     ingestedAt: ts(),
-    catalogVersion: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    orbitType: str(),
+    isOperational: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +155,7 @@ export const objSeismicEvent = defineObject({
   apiName: "SeismicEvent",
   displayName: "Seismic Event",
   pluralDisplayName: "Seismic Events",
-  description: "An earthquake or other seismic event sourced from USGS via the Oten ingestion pipeline.",
+  description: "An earthquake or seismic event recorded by USGS and ingested through the otent data lake pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -118,11 +165,14 @@ export const objSeismicEvent = defineObject({
     magnitude: dbl(),
     depthKm: dbl(),
     occurredAt: ts(),
-    isTsunamiWarning: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isFlagged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,7 +182,7 @@ export const objAircraftPosition = defineObject({
   apiName: "AircraftPosition",
   displayName: "Aircraft Position",
   pluralDisplayName: "Aircraft Positions",
-  description: "A live aircraft position report ingested from OpenSky Network and stored in the Iceberg catalog.",
+  description: "Aircraft position report ingested from OpenSky Network via the otent pipeline, representing live ADS-B data.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -140,38 +190,16 @@ export const objAircraftPosition = defineObject({
     entityId: str(),
     icao24: str(),
     callsign: str(),
-    altitudeM: int(),
+    altitudeMeters: dbl(),
     velocityMs: dbl(),
-    headingDeg: dbl(),
-    reportedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWildfireObservation = defineObject({
-  apiName: "WildfireObservation",
-  displayName: "Wildfire Observation",
-  pluralDisplayName: "Wildfire Observations",
-  description: "A fire detection observation from NASA FIRMS ingested into the Oten data lake.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    fireSatellite: str(),
-    confidence: dbl(),
-    brightnessK: dbl(),
-    detectedAt: ts(),
-    isConfirmed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastSeenAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,7 +209,7 @@ export const objVesselTrack = defineObject({
   apiName: "VesselTrack",
   displayName: "Vessel Track",
   pluralDisplayName: "Vessel Tracks",
-  description: "An AIS vessel track ingested from public maritime data and stored in the Iceberg catalog.",
+  description: "Maritime vessel track ingested from AIS data via the otent pipeline, representing ship movement over time.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -189,13 +217,43 @@ export const objVesselTrack = defineObject({
     entityId: str(),
     mmsi: int(),
     vesselName: str(),
+    headingDegrees: dbl(),
     speedKnots: dbl(),
-    courseDeg: dbl(),
-    positionedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastSeenAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objWildfireObservation = defineObject({
+  apiName: "WildfireObservation",
+  displayName: "Wildfire Observation",
+  pluralDisplayName: "Wildfire Observations",
+  description: "A wildfire observation ingested from NASA FIRMS via the otent pipeline, representing active fire detection.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    fireName: str(),
+    confidence: dbl(),
+    brightnessK: dbl(),
+    detectedAt: ts(),
+    isConfirmed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,25 +263,50 @@ export const objWeatherForecastSlice = defineObject({
   apiName: "WeatherForecastSlice",
   displayName: "Weather Forecast Slice",
   pluralDisplayName: "Weather Forecast Slices",
-  description: "A single GFS forecast time-slice (pressure, wind, rain) stored as an Iceberg partition for 3D weather rendering.",
+  description: "A GFS weather forecast slice ingested via the otent pipeline, representing a temporal slice of atmospheric data for 3D rendering.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    modelRun: str(),
     forecastHour: int(),
     pressurePa: dbl(),
     windSpeedMs: dbl(),
-    precipitationMm: dbl(),
+    windDirectionDegrees: dbl(),
     validAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
+});
+
+export const linkSatelliteTrackHasObservation = defineLink({
+  apiName: "satelliteTrackHasObservation",
+  one: {
+    object: objSatelliteTrack,
+    metadata: {
+      apiName: "observations",
+      displayName: "observations",
+      pluralDisplayName: "observations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWildfireObservation,
+    metadata: {
+      apiName: "satelliteTrack",
+      displayName: "satelliteTrack",
+      pluralDisplayName: "satelliteTrack",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkSeismicEventNearbyVessel = defineLink({
@@ -249,86 +332,132 @@ export const linkSeismicEventNearbyVessel = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAircraftPositionOverFire = defineLink({
-  apiName: "aircraftPositionOverFire",
+export const linkAircraftPositionOverWeatherSlice = defineLink({
+  apiName: "aircraftPositionOverWeatherSlice",
   one: {
     object: objAircraftPosition,
     metadata: {
-      apiName: "overfiringAircraft",
-      displayName: "overfiringAircraft",
-      pluralDisplayName: "overfiringAircraft",
+      apiName: "weatherSlices",
+      displayName: "weatherSlices",
+      pluralDisplayName: "weatherSlices",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWildfireObservation,
-    metadata: {
-      apiName: "fireObservation",
-      displayName: "fireObservation",
-      pluralDisplayName: "fireObservation",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkWeatherSliceDrivesVessel = defineLink({
-  apiName: "weatherSliceDrivesVessel",
-  one: {
     object: objWeatherForecastSlice,
     metadata: {
-      apiName: "affectedVessels",
-      displayName: "affectedVessels",
-      pluralDisplayName: "affectedVessels",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objVesselTrack,
-    metadata: {
-      apiName: "drivingForecast",
-      displayName: "drivingForecast",
-      pluralDisplayName: "drivingForecast",
+      apiName: "aircraftPosition",
+      displayName: "aircraftPosition",
+      pluralDisplayName: "aircraftPosition",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWildfireObservationNearbyAircraft = defineLink({
-  apiName: "wildfireObservationNearbyAircraft",
+export const linkWildfireObservationUnderWeatherSlice = defineLink({
+  apiName: "wildfireObservationUnderWeatherSlice",
   one: {
     object: objWildfireObservation,
     metadata: {
-      apiName: "nearbyAircraft",
-      displayName: "nearbyAircraft",
-      pluralDisplayName: "nearbyAircraft",
+      apiName: "weatherSlices",
+      displayName: "weatherSlices",
+      pluralDisplayName: "weatherSlices",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAircraftPosition,
+    object: objWeatherForecastSlice,
     metadata: {
-      apiName: "fireObservation",
-      displayName: "fireObservation",
-      pluralDisplayName: "fireObservation",
+      apiName: "wildfireObservation",
+      displayName: "wildfireObservation",
+      pluralDisplayName: "wildfireObservation",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkVesselTrackNearbySeismicEvent = defineLink({
+  apiName: "vesselTrackNearbySeismicEvent",
+  one: {
+    object: objVesselTrack,
+    metadata: {
+      apiName: "seismicEvents",
+      displayName: "seismicEvents",
+      pluralDisplayName: "seismicEvents",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSeismicEvent,
+    metadata: {
+      apiName: "vesselTrack",
+      displayName: "vesselTrack",
+      pluralDisplayName: "vesselTrack",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "otentSpatialObservationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "otentSpatialObservationGovernedRecords",
+      displayName: "otentSpatialObservationGovernedRecords",
+      pluralDisplayName: "otentSpatialObservationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSatelliteTrack,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "otentSpatialObservationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "otentSpatialObservationDomainItems",
+      displayName: "otentSpatialObservationDomainItems",
+      pluralDisplayName: "otentSpatialObservationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSatelliteTrack,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionIngestSatelliteTrack = defineCreateObjectAction({
   objectType: objSatelliteTrack,
   apiName: "ingest-satellite-track",
   displayName: "Ingest Satellite Track",
-  description: "Creates or updates a satellite orbit track record from the Oten ingestion pipeline, writing to the R2 Iceberg catalog.",
+  description: "Ingest a new satellite orbital track from the R2 Data Catalog into the ontology.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    noradId: reqInt(),
     satelliteName: reqStr(),
-    orbitType: reqStr(),
+    noradId: reqInt(),
+    ingestedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -341,7 +470,7 @@ export const actionFlagSeismicEvent = defineCreateObjectAction({
   objectType: objSeismicEvent,
   apiName: "flag-seismic-event",
   displayName: "Flag Seismic Event",
-  description: "Marks a seismic event as requiring attention by setting the tsunami warning flag and triggering downstream propagation.",
+  description: "Flag a seismic event for manual review and escalation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -360,13 +489,32 @@ export const actionUpdateAircraftPosition = defineCreateObjectAction({
   objectType: objAircraftPosition,
   apiName: "update-aircraft-position",
   displayName: "Update Aircraft Position",
-  description: "Refreshes the altitude, velocity and heading of an aircraft position record from the latest OpenSky ingest.",
+  description: "Update the latest position data for an aircraft from ADS-B ingestion.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     icao24: reqStr(),
     callsign: reqStr(),
-    altitudeM: reqInt(),
+    altitudeMeters: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPruneVesselTrack = defineCreateObjectAction({
+  objectType: objVesselTrack,
+  apiName: "prune-vessel-track",
+  displayName: "Prune Vessel Track",
+  description: "Remove stale vessel track data beyond the configured retention window.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    mmsi: reqInt(),
+    vesselName: reqStr(),
+    headingDegrees: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -379,11 +527,11 @@ export const actionConfirmWildfireObservation = defineCreateObjectAction({
   objectType: objWildfireObservation,
   apiName: "confirm-wildfire-observation",
   displayName: "Confirm Wildfire Observation",
-  description: "Sets the confirmed flag on a fire detection after ground-truth validation, enabling propagation to the globe renderer.",
+  description: "Confirm a wildfire observation after ground-truth validation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    fireSatellite: reqStr(),
+    fireName: reqStr(),
     confidence: reqDbl(),
     brightnessK: reqDbl(),
     egressPermitted: reqBool(),
@@ -398,32 +546,13 @@ export const actionAdvanceWeatherSlice = defineCreateObjectAction({
   objectType: objWeatherForecastSlice,
   apiName: "advance-weather-slice",
   displayName: "Advance Weather Slice",
-  description: "Advances the forecast hour on a GFS slice to the next model timestep, preparing it for 3D weather rendering.",
+  description: "Advance the weather forecast playback to the next temporal slice.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    modelRun: reqStr(),
     forecastHour: reqInt(),
     pressurePa: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPruneVesselTrack = defineCreateObjectAction({
-  objectType: objVesselTrack,
-  apiName: "prune-vessel-track",
-  displayName: "Prune Vessel Track",
-  description: "Marks a vessel track as stale when no AIS fix has been received within the configured TTL, removing it from the globe render.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    mmsi: reqInt(),
-    vesselName: reqStr(),
-    speedKnots: reqDbl(),
+    windSpeedMs: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
